@@ -1,0 +1,175 @@
+# Task1Encapsulation 
+
+class Account:
+
+    def __init__(self):
+        self.__username = None
+        self.__password = None
+
+    def set_account(self, uname, pwd):
+        self.__username = uname
+        self.__password = pwd
+
+    def get_account(self):
+        return f'User: {self.__username}'
+    
+    def signup(self):
+        print(f"Creating account for: {self.__username}")
+
+    def signin(self):
+        u = input('Enter Username: ')
+        p = input('Enter Password: ')
+
+        if u == self.__username and p == self.__password:
+            print(f"Welcome back: {self.__username}")
+        else:
+            print("Invalid login details!")
+
+
+acc1 = Account()
+acc1.set_account('Rahul','Cloud@123')
+acc1.signup()
+print(acc1.get_account())
+acc1.signin()
+
+
+
+
+
+# Task2:Inheritance
+
+
+class User:
+    def register(self):
+        print("User registered")
+
+    def login(self):
+        print("User logged in")
+
+class Faculty(User):
+    def faculty_greet(self):
+        print("Hello Faculty")
+
+class TempFaculty(Faculty):
+    def tempFaculty_greet(self):
+        print("Hello Temp Faculty")
+
+
+test = TempFaculty()
+
+test.register()          
+test.faculty_greet()     
+test.tempFaculty_greet()  
+
+
+
+
+ #Task3:Method Overriding
+ 
+ 
+ class User:
+    def greet(self):
+        print("Welcome User")
+
+
+class Student(User): # First Child
+
+    def greet(self): #Overriding 
+        print("Welcome Student")
+
+
+class Faculty(User): #Second Child
+
+    def greet(self): #Overriding again
+        print("Welcome Faculty")
+
+
+avg_user = User()
+student = Student()
+faculty = Faculty()
+
+
+# Object call
+
+avg_user.greet() 
+student.greet()  
+faculty.greet()  
+
+
+
+
+
+#Task4Method Chaining
+
+class Service:
+
+    def step1(self):
+        print("Step 1 completed")
+        return self
+
+    def step2(self):
+        print("Step 2 completed")
+        return self
+
+    def step3(self):
+        print("Step 3 completed")
+        return self
+
+
+user = Service()
+user.step1().step2().step3()
+
+
+
+
+
+
+#Task5:CombinedTask(Real-Time)
+
+class Member:
+    total_members = 0
+
+    def __init__(self, uname, pwd):
+        self.__uname = uname
+        self.__pwd = pwd
+        Member.total_members += 1
+
+    def get_name(self):
+        return self.__uname
+
+    def signup(self):
+        print(f"Account created: {self.__uname}")
+        return self
+
+    def login(self):
+        print("Login successful")
+        return self
+
+    def greet(self):
+        print("Welcome Member")
+        return self
+
+
+class StudentMember(Member):
+    def greet(self):
+        print("Welcome Student Member")
+        return self
+
+
+class StaffMember(Member):
+    def greet(self):
+        print("Welcome Staff Member")
+        return self
+
+
+m1 = StudentMember("rahul_01", "pass@123")
+m2 = StaffMember("ravi_02", "pass@456")
+
+print(f"Total Members: {Member.total_members}\n")
+
+print("--- Student Flow ---")
+m1.login().greet().signup()
+
+print("\n--- Staff Flow ---")
+m2.login().greet().signup()
+
